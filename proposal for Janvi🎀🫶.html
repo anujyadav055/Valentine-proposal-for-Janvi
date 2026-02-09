@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Janvi ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: #ffeef2;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    padding: 10px;
+}
+
+img {
+    width: 220px;
+    max-width: 90%;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+h1 {
+    color: #d63384;
+    margin: 15px 10px;
+    font-size: 1.5rem;
+}
+
+/* 🔒 Button size fixed */
+button {
+    width: 120px;
+    height: 50px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    position: fixed;
+    transition: all 0.3s ease;
+}
+
+#yesBtn {
+    background: #ff4d6d;
+    color: white;
+    bottom: 90px;
+    left: 25%;
+    z-index: 5;
+}
+
+#noBtn {
+    background: #adb5bd;
+    color: white;
+    bottom: 90px;
+    right: 25%;
+    z-index: 4;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <img id="gif" src="https://media.tenor.com/2roX3uxz_68AAAAC/puppy-dog-eyes.gif" alt="Begging Puppy">
+    <h1 id="text">Will you be my Valentine, Janvi? 🌹</h1>
+</div>
+
+<button id="yesBtn">Yes</button>
+<button id="noBtn">No</button>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const gif = document.getElementById("gif");
+const text = document.getElementById("text");
+
+let clickCount = 0;
+
+// 💬 Cute begging messages
+const messages = [
+    "Please Janvi 🥺",
+    "Thoda sa pyaar de do 💔",
+    "Dil toot raha hai 😭",
+    "Bas ek Yes bol do 💘",
+    "Last chance baby 😢"
+];
+
+// 🐶 Begging puppy GIFs (mobile-safe)
+const beggingGifs = [
+    "https://media.tenor.com/2roX3uxz_68AAAAC/puppy-dog-eyes.gif",
+    "https://media.tenor.com/4k1JZ0qJ2JkAAAAC/sad-puppy.gif",
+    "https://media.tenor.com/9e1aE_xBLCsAAAAC/crying-dog.gif"
+];
+
+function handleNoClick() {
+    gif.src = beggingGifs[clickCount % beggingGifs.length];
+    text.innerText = messages[clickCount % messages.length];
+    clickCount++;
+
+    // 🎯 Move No button inside screen
+    const maxX = window.innerWidth - 130;
+    const maxY = window.innerHeight - 60;
+
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+}
+
+noBtn.addEventListener("click", handleNoClick);
+noBtn.addEventListener("touchstart", handleNoClick);
+
+// 💋 YES = puppies kissing
+yesBtn.addEventListener("click", () => {
+    gif.src = "https://media.tenor.com/7u7bP9oX2hQAAAAC/puppy-kiss.gif";
+    text.innerHTML = "Yayyy! Love you Janvi ❤️🐶💋";
+    noBtn.style.display = "none";
+    yesBtn.style.left = "50%";
+    yesBtn.style.transform = "translateX(-50%) scale(1.4)";
+    document.body.style.background = "#ff85a1";
+});
+</script>
+
+</body>
+</html>
